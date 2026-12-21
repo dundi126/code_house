@@ -1,0 +1,65 @@
+DAY 1 FINAL ASSESSMENT — INTEGER CONTAINER SYSTEM
+Python | 45 minutes | 4 levels | 23 methods (plus constructor)
+
+GENERAL RULES
+- Start with an empty container. Each instance has independent state.
+- Allow integers, including negative numbers, zero and duplicates.
+- Preserve insertion order unless a method explicitly requests another order.
+- Failed operations and query methods must not change internal state.
+- All returned lists must be independent copies of internal state.
+- Complete levels in order; earlier tests must continue to pass.
+
+LEVEL 1 — BASIC OPERATIONS (8 minutes)
+__init__()                  Initialize an empty container and instance state.
+add(value) -> int           Append value; return the new size.
+delete(value) -> bool       Remove first occurrence; True if removed, else False.
+contains(value) -> bool     Return whether value exists.
+size() -> int               Return total element count, including duplicates.
+get_all() -> list[int]       Return a copy of values in insertion order.
+clear() -> None             Remove all values; allowed when already empty.
+
+LEVEL 2 — STATISTICS (10 minutes)
+get_min() -> int | None     Return smallest value; None if empty.
+get_max() -> int | None     Return largest value; None if empty.
+get_sum() -> int            Return sum; 0 if empty.
+get_average() -> float | None
+                            Return average rounded to 2 decimals; None if empty.
+get_median() -> int         Return middle value in sorted order; for even size,
+                            return lower middle (e.g. [10,20,30,40] -> 20).
+                            Raise RuntimeError if empty. Preserve original order.
+count(value) -> int         Return number of occurrences; 0 if absent.
+
+LEVEL 3 — ADVANCED LIST OPERATIONS (12 minutes)
+get_top_k(k) -> list[int]    Return k largest values in descending order.
+get_bottom_k(k) -> list[int] Return k smallest values in ascending order.
+get_recent(k) -> list[int]   Return last k remaining values, newest first.
+get_range(min_val, max_val) -> list[int]
+                            Return values in inclusive range, in insertion order.
+                            Return [] if min_val > max_val.
+get_unique() -> list[int]   Return distinct values in first-occurrence order.
+remove_all(value) -> int    Remove every occurrence; return count removed (0 if absent).
+For all k methods: return [] if k <= 0; if k exceeds size, return all values
+in the requested order. Preserve duplicates except in get_unique().
+
+LEVEL 4 — SNAPSHOTS (15 minutes)
+create_snapshot() -> int    Save current state; return next sequential ID.
+get_snapshot(id) -> list[int] | None
+                            Return copy of saved state; None if ID does not exist.
+restore_snapshot(id) -> bool
+                            Replace current values with saved state; True on
+                            success, False if ID does not exist.
+delete_snapshot(id) -> bool Delete saved snapshot; True if found, else False.
+list_snapshots() -> list[int]
+                            Return existing snapshot IDs in ascending order.
+Snapshot IDs start at 1 and are never reused. Empty snapshots are valid.
+Changes to current values or returned lists must not alter saved snapshots.
+Restoring preserves all snapshots and the ID counter. clear() preserves snapshots.
+Each instance has its own snapshots and ID counter. Use snapshot_id as the
+parameter name for get_snapshot, restore_snapshot and delete_snapshot.
+
+TEST COMMANDS (run from the assessment directory)
+python -m pytest test_level_1.py -v
+python -m pytest test_level_2.py -v
+python -m pytest test_level_3.py -v
+python -m pytest test_level_4.py -v
+python -m pytest -v
