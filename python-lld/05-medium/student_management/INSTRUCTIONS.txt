@@ -1,0 +1,117 @@
+SESSION 2 — STUDENT MANAGEMENT SYSTEM
+Python 3.10+ | Easy to Medium-Hard | Standard library only
+
+SETUP
+Place this directory in your practice repository. Implement the methods in
+student_management.py. Do not change the tests. Run from this directory:
+  python3 -m unittest discover -s tests -p 'test_level_1.py' -v
+Repeat with test_level_2.py, test_level_3.py, and test_level_4.py.
+Run all levels: python3 -m unittest discover -s tests -v
+All earlier tests must continue passing. Implement one level at a time.
+
+GENERAL CONTRACT
+All arguments have the declared types. IDs, names, subjects and course IDs
+are case-sensitive; reject empty or whitespace-only strings when creating
+or updating them. Preserve nonblank strings exactly (no normalization).
+Ages must be positive. Grades are integers from 0 to 100 inclusive.
+All failed mutations must leave state unchanged. Each instance is independent.
+Returned collections must be independent of internal mutable state.
+Choose your own internal data structures; no database or external packages.
+
+LEVEL 1 — STUDENT CRUD
+add_student(student_id, name, age) -> bool
+  Add a unique student with valid ID, name and age; False on invalid input
+  or duplicate ID. True on success.
+get_student(student_id) -> dict | None
+  Return exactly {'name': name, 'age': age} as an independent dictionary,
+  or None if missing. This output stays unchanged in later levels.
+update_student(student_id, name, age) -> bool
+  Update both fields if student exists and both new fields are valid.
+  Otherwise False; preserve grades and enrollments in later levels.
+delete_student(student_id) -> bool
+  Delete existing student and all associated grades and enrollments.
+  Return False if absent. A deleted ID may be reused with no old data.
+student_exists(student_id) -> bool
+  Return whether ID exists.
+get_student_count() -> int
+  Return number of students.
+get_all_student_ids() -> list[str]
+  Return IDs sorted lexicographically ascending; [] when empty.
+Example: add S101/Alex/23 -> True; get S101 -> {'name':'Alex','age':23}.
+
+LEVEL 2 — GRADES
+add_grade(student_id, subject, score) -> bool
+  Add one grade per subject per student. Reject unknown student, blank
+  subject, out-of-range score or existing subject. True on success.
+update_grade(student_id, subject, score) -> bool
+  Replace existing subject grade with valid score; False otherwise.
+remove_grade(student_id, subject) -> bool
+  Remove existing grade; False if student or grade absent.
+get_grade(student_id, subject) -> int | None
+  Return score or None if absent. Zero is a valid score.
+get_grades(student_id) -> dict[str, int] | None
+  Return independent subject-to-score mapping; {} for existing student
+  with no grades; None for unknown student.
+get_average_grade(student_id) -> float | None
+  Arithmetic mean of all grades, without rounding; None if unknown or
+  no grades. Example: Math=90, Science=80 -> 85.0.
+get_subjects(student_id) -> list[str]
+  Return sorted subject names; [] if missing or no grades.
+
+LEVEL 3 — SEARCH, RANKING AND STATISTICS
+search_students(query) -> list[str]
+  Case-insensitive substring match against student names only; return
+  matching IDs sorted ascending. Empty query matches all names.
+filter_students_by_age(min_age, max_age) -> list[str]
+  Inclusive age range, sorted IDs. Return [] if min_age > max_age.
+get_top_students(limit) -> list[str]
+  Rank only students with at least one grade, by average descending,
+  then student ID ascending. Return at most limit IDs; [] if limit <= 0.
+get_subject_ranking(subject) -> list[str]
+  Rank only students with this subject, by score descending then ID ascending.
+get_subject_average(subject) -> float | None
+  Mean of scores for this subject across students; None if no scores.
+get_grade_distribution(subject) -> dict[int, int]
+  Map each distinct score to its frequency for the specified subject.
+  Return {} if no scores. Example: 90,90,80 -> {90:2,80:1}.
+get_subject_counts() -> dict[str, int]
+  Map subject to number of students with that grade. Omit unused subjects.
+  Return {} when no grades exist.
+Practice: sorting keys, tuple tie-breakers, comprehensions, Counter,
+aggregation and reusable helpers. Counter/defaultdict are optional.
+
+LEVEL 4 — COURSE RELATIONSHIPS AND CONSISTENCY
+Courses are separate from graded subjects. A course may have zero students.
+add_course(course_id) -> bool
+  Register unique nonblank course ID; False on invalid or duplicate ID.
+delete_course(course_id) -> bool
+  Delete existing course and all its enrollments, but not students or grades.
+  False if missing. Recreating a course starts with no enrollments.
+enroll_student(student_id, course_id) -> bool
+  Enroll an existing student in an existing course; False if either missing
+  or already enrolled. True on success.
+unenroll_student(student_id, course_id) -> bool
+  Remove existing enrollment; False if absent or either ID missing.
+get_course_students(course_id) -> set[str] | None
+  Return independent set of enrolled student IDs; None if unknown course.
+get_student_courses(student_id) -> set[str] | None
+  Return independent set of course IDs; None if unknown student.
+get_common_students(course_a, course_b) -> set[str] | None
+  Students enrolled in both courses; None if either course unknown.
+get_unique_students(course_ids) -> set[str] | None
+  Union of enrollments across all supplied course IDs. Empty input -> set().
+  None if any supplied ID unknown. Duplicate course IDs are allowed.
+transfer_student(student_id, from_course, to_course) -> bool
+  Atomically move enrollment. Requires existing student, both courses,
+  distinct course IDs, enrollment in source and no enrollment in destination.
+  False on failure, leaving both enrollments unchanged.
+get_course_counts() -> dict[str, int]
+  Map every existing course to enrollment count, including empty courses.
+Deleting a student removes all enrollments; updating a student preserves them.
+Practice: union, intersection, membership, safe deletion and invariants.
+
+REVIEW AFTER EACH LEVEL
+Check correctness, edge cases, exact return types and complexity. Aim for
+average O(1) direct lookup and mutation where possible, O(n) scanning for
+aggregates, O(n log n) sorting. Level 4 can use a single relationship index
+or two synchronized indexes; explain your tradeoff. Do not prematurely optimize.
